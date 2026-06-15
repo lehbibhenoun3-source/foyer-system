@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Foyer System</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:#f4f6f9;
+        }
+
+        .login-container{
+            width:400px;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 15px rgba(0,0,0,0.15);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#333;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        .clear-btn{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:red;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.clear-btn:hover{
+    background:darkred;
+}
+
+        .error{
+            color:red;
+            text-align:center;
+            margin-bottom:15px;
+        }
+
+        .logout{
+            color:green;
+            text-align:center;
+            margin-bottom:15px;
+        }
+    </style>
+
+    <script>
+        function clearFields() {
+            document.querySelector('input[name="username"]').value = "";
+            document.querySelector('input[name="password"]').value = "";
+        }
+    </script>
+</head>
+<body>
+
+<div class="login-container">
+
+    <h2>Foyer System Login</h2>
+
+    <div th:if="${param.error}" class="error">
+        Invalid username or password
+    </div>
+
+    <div th:if="${param.logout}" class="logout">
+        You have been logged out successfully
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <button type="button" class="clear-btn" onclick="clearFields()">
+            Clear
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
